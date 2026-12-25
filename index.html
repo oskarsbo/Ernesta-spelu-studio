@@ -1,4 +1,4 @@
-<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b2b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Robokvīns 5.1</title><style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}body{margin:0;background:#101b2b;color:white;font:14px system-ui}main{max-width:640px;margin:auto;padding:8px; padding-bottom:max(8px,env(safe-area-inset-bottom))}canvas{display:block;width:100%;height:auto;touch-action:none}header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}button{background:#34516b;color:white;border:1px solid #91a5b8;border-radius:9px;padding:10px;font:bold 14px system-ui;touch-action:manipulation}#menu{text-align:center;padding:30px 0}#msg{text-align:center} [hidden]{display:none!important}main:fullscreen{background:#101b2b;overflow:auto}main.expanded{position:fixed;inset:0;overflow:auto;background:#101b2b;max-width:none} 
+<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b2b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Robokvīns 6.0</title><style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}body{margin:0;background:#101b2b;color:white;font:14px system-ui}main{max-width:640px;margin:auto;padding:8px; padding-bottom:max(8px,env(safe-area-inset-bottom))}canvas{display:block;width:100%;height:auto;touch-action:none}header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}button{background:#34516b;color:white;border:1px solid #91a5b8;border-radius:9px;padding:10px;font:bold 14px system-ui;touch-action:manipulation}#menu{text-align:center;padding:30px 0}#msg{text-align:center} [hidden]{display:none!important}main:fullscreen{background:#101b2b;overflow:auto}main.expanded{position:fixed;inset:0;overflow:auto;background:#101b2b;max-width:none} 
 /* Same portrait controls; landscape fits the entire stage into the visible viewport. */
 .stage{width:100%;min-width:0}
 @media (orientation:landscape){
@@ -65,7 +65,8 @@
   .colors{grid-template-columns:repeat(7,minmax(0,1fr))}
   .skin{min-height:68px}
 }
-</style></head><body><main><header><b>ROBOKVĪNS 5.1</b><div><button id="sound">🔊</button> <button id="full">⛶</button></div></header><section id="menu"><div class="menu-inner"><h1>Robokvīns un Pītijs</h1><p class="intro">20 plašas pasaules! Atrodi Pītiju noslēpumainajā mežā!</p>
+#play>header:first-child{flex-wrap:wrap;font-size:clamp(11px,3.3vw,14px);font-variant-numeric:tabular-nums}#clock{color:#ffe394;font-weight:bold;white-space:nowrap}#records{font-size:13px;margin:6px 0}
+</style></head><body><main><header><b>ROBOKVĪNS 6.0</b><div><button id="sound">🔊</button> <button id="full">⛶</button></div></header><section id="menu"><div class="menu-inner"><h1>Robokvīns un Pītijs</h1><p class="intro">20 kaujas laukumi! Pieveic Stiprinieku un pārspēj savu rekordu!</p>
 <div class="setup">
   <div class="preview"><canvas id="robotPreview" width="320" height="256" role="img" aria-label="Robokvīns izvēlētajā krāsā"></canvas><p id="skinName">Zelta Robokvīns</p></div>
   <div class="choices">
@@ -81,11 +82,11 @@
     <div><p class="choice-title" id="difficultyTitle">Grūtības līmenis</p><div class="difficulty-row" role="group" aria-labelledby="difficultyTitle"><button class="difficulty" id="easy" aria-pressed="true">VIEGLI · ❤️ 20</button><button class="difficulty" id="hard" aria-pressed="false">GRŪTI · ❤️ 10</button></div></div>
     <button id="startGame">SĀKT SPĒLI →</button>
   </div>
-</div><p class="menu-tools"><button id="test">♫ Pārbaudīt skaņu</button></p></div></section><section id="play" hidden><header><span id="level"></span><span id="life"></span><span id="stars"></span><span id="remaining" aria-label="Atlikušie mērķi"></span></header><div class="stage"><canvas id="gameCanvas" width="640" height="655"></canvas></div><p id="msg"></p><header><button id="back">Galvenā izvēlne</button><small>Ernesta spēļu studija</small></header><small id="debug"></small></section><p id="audioStatus" style="text-align:center;font-size:12px"></p></main><script>const q=s=>document.querySelector(s),c=q('#gameCanvas'),VW=800,VH=460,W=2400,H=1380,keys=new Set();let g=c.getContext('2d');const worlds=[["Robokvīna pils","#9eb7c9","#888d8a"],["Noslēpumainais mežs","#96b39a","#36563b"],["Ledus valstība","#a3cde5","#a4ccdf"],["Tuksnesis","#f6d69d","#c38e50"],["Vulkānu zeme","#86575c","#4d292b"],["Zemūdens pasaule","#439fbb","#15526d"],["Spoku pils","#77778e","#343448"],["Kosmoss","#191d39","#34354d"],["Robotu rūpnīca","#9baab3","#485865"],["Kristālu ala","#7d61a6","#302b58"],["Purva valstība","#72968f","#284a43"],["Pērkona kalni","#5b6d91","#293d57"],["Aizmirstās drupas","#c7aa7c","#6d6153"],["Sēņu mežs","#c27f9c","#4f3d71"],["Lidojošās salas","#91cbdf","#427b9d"],["Kibernētiskā pilsēta","#486c8c","#212d49"],["Magnētiskā raktuve","#9f8d7e","#493747"],["Zvaigžņu stacija","#526b9d","#242c48"],["Titānu vārti","#bf885f","#4e3440"],["Ļaundaru cietoksnis","#985866","#442a36"]];const palette=[['#c4e39b','#426b36'],['#e1faff','#4487bb'],['#ffd49c','#a55b30'],['#ffda78','#b94425'],['#e8b3f0','#7e4298'],['#e7e5ff','#77749b'],['#aff3bd','#328763'],['#e0e6ed','#5d6979'],['#f5a1b0','#8c344d']];function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}function oval(x,y,a,b,col,ctx=g){ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}function orb(x,y,a,b,light,dark,ctx=g){let z=ctx.createRadialGradient(x-a*.3,y-b*.4,1,x,y,Math.max(a,b));z.addColorStop(0,light);z.addColorStop(.65,dark);z.addColorStop(1,'#18232d');oval(x,y,a,b,z,ctx)}function poly(points,col){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=col;g.fill()}function limb(x,y,X,Y,w,col,ctx=g){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.lineCap='round';ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke()}function star(x,y,a){let pts=[];for(let i=0;i<10;i++){let b=i*Math.PI/5-Math.PI/2,d=i%2?a*.44:a;pts.push([x+Math.cos(b)*d,y+Math.sin(b)*d])}g.save();g.shadowBlur=15;g.shadowColor='#ffda55';poly(pts,'#ffe587');g.restore()}
+</div><p id="records" style="color:#ffe49b;font-weight:bold"></p><p class="menu-tools"><button id="test">♫ Pārbaudīt skaņu</button></p></div></section><section id="play" hidden><header><span id="level"></span><span id="life"></span><span id="stars"></span><span id="remaining" aria-label="Atlikušie mērķi"></span><span id="clock" aria-label="Kopējais laiks">⏱ 00:00</span></header><div class="stage"><canvas id="gameCanvas" width="640" height="655"></canvas></div><p id="msg"></p><header><button id="back">Galvenā izvēlne</button><small>Ernesta spēļu studija</small></header><small id="debug"></small></section><p id="audioStatus" style="text-align:center;font-size:12px"></p></main><script>const q=s=>document.querySelector(s),c=q('#gameCanvas'),VW=800,VH=460,W=800,H=460,keys=new Set();let g=c.getContext('2d');const worlds=[["Robokvīna pils","#9eb7c9","#888d8a"],["Noslēpumainais mežs","#96b39a","#36563b"],["Ledus valstība","#a3cde5","#a4ccdf"],["Tuksnesis","#f6d69d","#c38e50"],["Vulkānu zeme","#86575c","#4d292b"],["Zemūdens pasaule","#439fbb","#15526d"],["Spoku pils","#77778e","#343448"],["Kosmoss","#191d39","#34354d"],["Robotu rūpnīca","#9baab3","#485865"],["Kristālu ala","#7d61a6","#302b58"],["Purva valstība","#72968f","#284a43"],["Pērkona kalni","#5b6d91","#293d57"],["Aizmirstās drupas","#c7aa7c","#6d6153"],["Sēņu mežs","#c27f9c","#4f3d71"],["Lidojošās salas","#91cbdf","#427b9d"],["Kibernētiskā pilsēta","#486c8c","#212d49"],["Magnētiskā raktuve","#9f8d7e","#493747"],["Zvaigžņu stacija","#526b9d","#242c48"],["Titānu vārti","#bf885f","#4e3440"],["Ļaundaru cietoksnis","#985866","#442a36"]];const palette=[['#c4e39b','#426b36'],['#e1faff','#4487bb'],['#ffd49c','#a55b30'],['#ffda78','#b94425'],['#e8b3f0','#7e4298'],['#e7e5ff','#77749b'],['#aff3bd','#328763'],['#e0e6ed','#5d6979'],['#f5a1b0','#8c344d']];function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}function oval(x,y,a,b,col,ctx=g){ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}function orb(x,y,a,b,light,dark,ctx=g){let z=ctx.createRadialGradient(x-a*.3,y-b*.4,1,x,y,Math.max(a,b));z.addColorStop(0,light);z.addColorStop(.65,dark);z.addColorStop(1,'#18232d');oval(x,y,a,b,z,ctx)}function poly(points,col){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=col;g.fill()}function limb(x,y,X,Y,w,col,ctx=g){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.lineCap='round';ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke()}function star(x,y,a){let pts=[];for(let i=0;i<10;i++){let b=i*Math.PI/5-Math.PI/2,d=i%2?a*.44:a;pts.push([x+Math.cos(b)*d,y+Math.sin(b)*d])}g.save();g.shadowBlur=15;g.shadowColor='#ffda55';poly(pts,'#ffe587');g.restore()}
 
 // A persistent scene per level, rendered once. The camera reads only its visible rectangle.
-const terrain=document.createElement('canvas'),miniTerrain=document.createElement('canvas');
-terrain.width=W;terrain.height=H;miniTerrain.width=150;miniTerrain.height=86;
+const terrain=document.createElement('canvas');
+terrain.width=W;terrain.height=H;
 let camX=0,camY=0,facingX=0,facingY=-1;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function randomFor(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
@@ -153,65 +154,24 @@ function buildTerrain(){
   try{
     const rnd=randomFor(4512+L*337),w=worlds[L],z=g.createLinearGradient(0,0,W,H);
     z.addColorStop(0,w[1]);z.addColorStop(1,w[2]);rect(0,0,W,H,z);
-    // Broad, varied terrain patches; not separate repeated screens.
-    for(let i=0;i<85;i++){let x=rnd()*W,y=rnd()*H;oval(x,y,50+rnd()*180,25+rnd()*100,i%2?'#0000000e':'#ffffff10')}
-    const pathColor=['#d2c8a9','#a8a17a','#d7ecf7','#e8bf7b','#9c6154','#84b8bd','#9691a7','#7683b3','#bbc0c4','#ab96d1','#8aa591','#9aacc2','#c6b798','#d1aec3','#c8e8ed','#4b6685','#ae9386','#8094b4','#ce9976','#ad777b'][L];
-    const midX=L===0?1200:1020+((L*137)%400),midY=L===0?690:490+((L*113)%390),bend=L===0?1:(L%2===0?-1:1);
-    function route(width,color){
-      g.beginPath();g.moveTo(1200,H);g.bezierCurveTo(1200-280*bend,1130,midX+240*bend,midY+215,midX,midY);
-      g.bezierCurveTo(midX-200*bend,midY-230,1200+170*bend,260,1200,0);
-      g.moveTo(0,midY+((L*91)%180)-90);g.bezierCurveTo(390,midY-130*bend,780,midY+180*bend,midX,midY);
-      g.bezierCurveTo(1650,midY-170*bend,2010,midY+110*bend,W,midY);
-      if(L%4===1){g.moveTo(390,0);g.quadraticCurveTo(580,620,930,H)}
-      else if(L%4===2){g.moveTo(2020,0);g.quadraticCurveTo(1720,690,2190,H)}
-      else if(L%4===3){g.moveTo(0,1050);g.quadraticCurveTo(1200,920,W,1150)}
-      g.lineWidth=width;g.lineCap='round';g.strokeStyle=color;g.stroke()
+    for(let i=0;i<34;i++)oval(rnd()*W,rnd()*H,24+rnd()*75,12+rnd()*40,i%2?'#00000012':'#ffffff15');
+    g.beginPath();g.moveTo(W/2,H);g.bezierCurveTo(320,335,480,210,W/2,0);
+    g.moveTo(0,235);g.bezierCurveTo(195,160,590,315,W,235);
+    g.lineCap='round';g.lineWidth=83;g.strokeStyle='#15243830';g.stroke();g.lineWidth=66;
+    g.strokeStyle=['#d2c8a9','#a8a17a','#d7ecf7','#e8bf7b','#9c6154','#84b8bd','#9691a7','#7683b3','#bbc0c4','#ab96d1','#8aa591','#9aacc2','#c6b798','#d1aec3','#c8e8ed','#4b6685','#ae9386','#8094b4','#ce9976','#ad777b'][L];g.globalAlpha=.6;g.stroke();g.globalAlpha=1;
+    for(let i=0;i<360;i++)oval(rnd()*W,rnd()*H,1+rnd()*3,1,i%3===0?'#14203322':'#ffffff20');
+    if([0,6,19].includes(L))castle(400,82,.70,L===19);
+    for(let i=0;i<26;i++){
+      const left=i%2===0,x=left?23+rnd()*115:W-23-rnd()*115,y=60+rnd()*(H-92);
+      decor(x,y,.45+rnd()*.30,i);
     }
-    route(112,'#15243830');g.save();g.globalAlpha=.68;route(94,pathColor);g.restore();
-    for(let i=0;i<1450;i++){let x=rnd()*W,y=rnd()*H,r=1+rnd()*4;oval(x,y,r,r*.48,i%3===0?'#14203322':'#ffffff20')}
-    // Theme-specific landmarks spread across the larger world.
-    if(L===0||L===6||L===19){
-      castle(1200,245,1.18,L===19);
-      castle(390,350,.76,L===19);castle(2010,390,.76,L===19);
-      if(L===0){for(let j of [-1,1]){tree(1200+j*300,430,45);tree(1200+j*400,470,40)}}
-    }
-    for(let i=0;i<125;i++){
-      let x=35+rnd()*(W-70),y=75+rnd()*(H-115);
-      // Clear the start zone and the main cross paths for visual readability.
-      if(Math.hypot(x-1200,y-1110)<150||Math.abs(x-1200)<100||Math.abs(y-690)<105)continue;
-      if((L===0||L===6||L===19)&&y<430&&Math.abs(x-1200)<220)continue;
-      decor(x,y,.60+rnd()*.65,i);
-    }
-    if(L===4||L===11||L===15){
-      // A subtle, thematic route accent.
-      g.save();g.globalAlpha=.6;route(3,L===4?'#ff8b38':L===11?'#e9dc9a':'#6be1f7');g.restore();
-    }
-    g=miniTerrain.getContext('2d');g.clearRect(0,0,150,86);g.drawImage(terrain,0,0,150,86);
+    for(let i=0;i<6;i++)if(L!==19)decor(180+rnd()*440,65+rnd()*45,.53,i);
+    g.strokeStyle='#ffffff45';g.lineWidth=3;g.strokeRect(2,2,W-4,H-4);
   }finally{g=old}
 }
 function updateCamera(){camX=clamp(p.x-VW/2,0,W-VW);camY=clamp(p.y-VH/2,0,H-VH)}
 function visible(o,margin=115){return o.x>=camX-margin&&o.x<=camX+VW+margin&&o.y>=camY-margin&&o.y<=camY+VH+margin}
 function nearest(from,items,range=Infinity){let best=null,d=range;for(const item of items){if(item.hp!==undefined&&item.hp<=0)continue;const n=Math.hypot(item.x-from.x,item.y-from.y);if(n<d){best=item;d=n}}return best}
-function minimap(){
-  const x=480,y=9,mw=150,mh=86,fx=mw/W,fy=mh/H;
-  g.save();rect(x-4,y-4,mw+8,mh+8,'#101b2be9');g.drawImage(miniTerrain,x,y,mw,mh);
-  rect(x,y,mw,mh,'#13213435');
-  g.strokeStyle='#e7f2f8';g.lineWidth=1.5;g.strokeRect(x+camX*fx,y+camY*fy,VW*fx,VH*fy);
-  for(const a of cs){oval(x+a.x*fx,y+a.y*fy,3,3,'#fff075')}
-  for(const e of es){oval(x+e.x*fx,y+e.y*fy,e.boss?4.8:3,e.boss?4.8:3,e.grace>0?'#ffdb68':e.role==='shooter'?'#ff9b4e':'#ff616d')}
-  if(L===1&&!found)oval(x+pet.x*fx,y+pet.y*fy,4,4,'#ffcc39');
-  oval(x+p.x*fx,y+p.y*fy,5.1,5.1,'#153248');oval(x+p.x*fx,y+p.y*fy,3.8,3.8,'#75faff');
-  g.strokeStyle='#91a5b8';g.lineWidth=1;g.strokeRect(x,y,mw,mh);g.restore();
-}
-function objectiveGuide(){
-  let target=L===0?nearest(p,cs):L===1&&!found?pet:nearest(p,es);
-  if(!target||visible(target,-18))return;
-  const dx=target.x-p.x,dy=target.y-p.y,angle=Math.atan2(dy,dx);
-  const gold=L===0||(L===1&&!found),color=gold?'#ffe16a':'#ff8290';
-  // A fixed compass at bottom left points towards the next objective.
-  rect(8,315,150,39,'#101b2be9');g.save();g.translate(30,334);g.rotate(angle);poly([[14,0],[-10,-10],[-5,0],[-10,10]],color);g.restore();
-  text(L===0?'Zvaigzne':L===1&&!found?'Pītijs':'Ļaundaris',94,340,15,color);
-}
 const skins={
   gold:{name:'Zelta Robokvīns',light:'#fff1a7',dark:'#b77b1a',limb:'#d4a33c',trim:'#f6d67a'},
   gray:{name:'Pelēkais Robokvīns',light:'#f3f8ff',dark:'#7893aa',limb:'#a9bdcf',trim:'#b9ccdb'},
@@ -286,7 +246,8 @@ function bossRobot(e,t){
   g.save();g.shadowColor='#ff314a';g.shadowBlur=9;poly([[-18,-65],[-3,-63],[-5,-57],[-19,-59]],'#ff4054');poly([[3,-63],[18,-65],[19,-59],[5,-57]],'#ff4054');limb(-15,-52,-12,-45,2,'#ff4054');limb(15,-52,12,-45,2,'#ff4054');g.restore();
   rect(-4,-51,8,6,'#232c35');g.restore();
   // Boss health is clearly identified, independent from guard bars.
-  let y=e.y-105;rect(e.x-58,y,116,8,'#261e2b');rect(e.x-58,y,116*Math.max(0,e.hp)/e.max,8,'#ff6470');text('BOSS',e.x,y-5,15,'#ffe1a0');
+  if(e.enraged){g.save();g.strokeStyle='#ff394d';g.lineWidth=4;g.shadowColor='#ff334c';g.shadowBlur=15;g.beginPath();g.ellipse(e.x,e.y-5,65,57,0,0,Math.PI*2);g.stroke();g.restore()}
+  let y=Math.max(52,e.y-105);rect(e.x-65,y,130,8,'#261e2b');rect(e.x-65,y,130*Math.max(0,e.hp)/e.max,8,'#ff6470');text(e.enraged?'STIPRINIEKS ⚡':'STIPRINIEKS',e.x,y-5,15,'#ffe1a0');
 }
 function extraEnemy(e,t){
   let k=e.type-9;const colors=[['#d7c8ff','#7650b8'],['#b0df8e','#3e7357'],['#c8d8ff','#536fbd'],['#e1cba4','#96794c'],['#f5b5e8','#a64d87'],['#c3fcf4','#549b9b'],['#d5a5ff','#6953b5'],['#edae8e','#95525b'],['#c6e1ff','#5b73a6'],['#ffcd83','#a65e3b']];let a=colors[k],b=Math.sin(t*7+e.phase)*4;
@@ -370,7 +331,16 @@ function pendingCount(){return pendingWaves.reduce((n,w)=>n+w.length,0)}
 function enemiesLeft(){return es.length+pendingCount()}
 function remaining(){q('#remaining').textContent=(L===0?'🎯 ':'👾 ')+(L===0?cs.length:enemiesLeft())}
 function hud(){q('#level').textContent=`${L+1}/20 · ${hard?'Grūti':'Viegli'}`;q('#life').textContent='❤️ '+hp;q('#stars').textContent='⭐ '+score;remaining()}
-function start(h){unlock();hard=h;found=false;L=0;hp=h?10:20;score=0;total=cancels=0;q('#menu').hidden=true;q('#play').hidden=false;load();layout()}
+let runStart=0,runEnd=0,lastClock=-1,newRecord=false;
+function elapsed(){return Math.max(0,(runEnd||performance.now())-runStart)}
+function formatTime(ms){const n=Math.floor(ms/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function recordKey(h){return 'robokvins6-best-'+(h?'hard':'easy')}
+function best(h){try{const v=Number(localStorage.getItem(recordKey(h)));return v>0&&Number.isFinite(v)?v:null}catch{return null}}
+function showRecords(){q('#records').textContent='🏆 Rekordi · Viegli: '+(best(false)?formatTime(best(false)):'—')+' · Grūti: '+(best(true)?formatTime(best(true)):'—')}
+function updateClock(){const ms=elapsed(),sec=Math.floor(ms/1000);if(sec!==lastClock){lastClock=sec;q('#clock').textContent='⏱ '+formatTime(ms)}}
+function finishClock(won){runEnd=performance.now();updateClock();if(won){const ms=elapsed(),prev=best(hard);newRecord=!prev||ms<prev;if(newRecord){try{localStorage.setItem(recordKey(hard),String(ms))}catch{}}showRecords()}}
+showRecords();
+function start(h){runStart=performance.now();runEnd=0;lastClock=-1;newRecord=false;updateClock();unlock();hard=h;found=false;L=0;hp=h?10:20;score=0;total=cancels=0;q('#menu').hidden=true;q('#play').hidden=false;load();layout()}
 // Each encounter has squads with shared aggro, plus solitary guards/shooters.
 function pointNear(origin,angle,radius){
   for(let i=0;i<16;i++){
@@ -387,10 +357,10 @@ function createEnemy(role,x,y,squad,wakeAfter=0,grace=0,drop=false){
   return {x,y,homeX:x,homeY:y,role,squad,wakeAfter,awake:false,grace,drop,v:a.v,boss,hp:h,max:h,type,phase:id*1.7,
     speed:(boss?65:a.speed)*(hard?1.18:1),r:boss?65:a.r,
     damage:hard?(boss||role==='tank'?3:2):(boss||role==='tank'?2:1),
-    shootTimer:boss?2.8:.6+(id%4)*.43,aimTime:0,aimAngle:0};
+    shootTimer:boss?2.4:.6+(id%4)*.43,aimTime:0,aimAngle:0,portalCooldown:3.2,portal:null,enraged:false,pulseCooldown:5.5,pulse:null};
 }
 function addSquad(roles,origin,angle,distance,wakeAfter,grace=0,dropRole=null){
-  const center=pointNear(origin,angle,distance),group=groupSerial++;
+  const center=pointNear(origin,angle,Math.min(distance,265)),group=groupSerial++;
   const spread=roles.length>1?61:0;
   roles.forEach((role,i)=>{
     const offset=(i-(roles.length-1)/2)*spread;
@@ -403,22 +373,22 @@ function addSquad(roles,origin,angle,distance,wakeAfter,grace=0,dropRole=null){
 }
 function load(){
   reset();
-  const starts=[[1200,1110],[1200,1110],[690,720],[1710,720],[1200,410],[870,1000]];
-  const [sx,sy]=L===19?[1200,690]:starts[L===0?0:1+(L-1)%5];
-  p={x:sx,y:sy};pet=found?{x:sx-60,y:sy}:{x:sx+195,y:sy-145};
+  const starts=[[400,365],[400,365],[230,365],[570,365],[400,185],[280,330]];
+  const [sx,sy]=L===19?[400,360]:starts[L===0?0:1+(L-1)%5];
+  p={x:sx,y:sy};pet=found?{x:sx-60,y:sy}:{x:clamp(sx+140,80,W-80),y:clamp(sy-145,105,H-80)};
   facingX=0;facingY=-1;pcool=notice=waveNotice=combatTime=0;bolts=[];shots=[];hostileShots=[];
   cool=inv=0;waveTimer=0;pendingWaves=[];alertedGroups=new Set();groupSerial=enemySerial=0;state='play';
-  cs=(L===0?[[1040,940],[730,770],[1450,620]]:[[clamp(sx-185,60,W-60),clamp(sy+125,60,H-62)],[clamp(sx+355,60,W-60),clamp(sy-230,60,H-62)]]).map(([x,y])=>({x,y}));
+  cs=(L===0?[[200,280],[390,150],[630,245]]:[[clamp(sx-175,60,W-60),clamp(sy+55,80,H-62)],[clamp(sx+220,60,W-60),clamp(sy-160,105,H-62)]]).map(([x,y])=>({x,y}));
   es=[];
   if(L!==0){
     // Opening attacks from different sides, with an isolated ranged unit.
     const startAngle=-Math.PI/2+(L%3-1)*.35;
     if(L===19){
-      const boss=createEnemy('boss',1200,365,groupSerial++,0,0,false);es.push(boss);
+      const boss=createEnemy('boss',400,155,groupSerial++,0,0,false);es.push(boss);
       addSquad(['hunter','tank'],p,-2.62,315,0,0,'tank');
       addSquad(['shooter',...(hard?['flank']:[])],p,-.35,345,1.3,0,'shooter');
       pendingWaves.push(hard?['scout','shooter','guard']:['scout','shooter']);
-      waveTimer=9;
+      waveTimer=6;
     }else{
       const pack=L%3===0?['scout','flank','hunter']:L%3===1?['scout','hunter']:['tank','scout'];
       if(L>=6)pack.push(L%2?'flank':'hunter');
@@ -429,11 +399,11 @@ function load(){
       // Finite reinforcements arrive from a new direction before combat goes quiet.
       pendingWaves.push(hard?['scout','flank','shooter']:L%2?['scout','shooter']:['hunter','flank']);
       if(L>=9)pendingWaves.push(hard?['tank','scout','guard']:['tank','scout']);
-      waveTimer=L===1?7.2:6.5+(L%3)*.65;
+      waveTimer=L===1?5.4:4.8+(L%3)*.60;
     }
   }
   buildTerrain();updateCamera();
-  q('#msg').textContent=L===0?'Izpēti pili un savāc 3 zvaigznes!':L===1?'Atrodi Pītiju! Uzmanies no oranžajiem šāviņiem.':L===19?'Cīņa ar bosu! Izvairies no šāviņiem.':'Pieveic visas grupas un izvairies no šāviņiem!';
+  q('#msg').textContent=L===0?'Izpēti pili un savāc 3 zvaigznes!':L===1?'Atrodi Pītiju! Uzmanies no oranžajiem šāviņiem.':L===19?'Stiprinieks! Izvairies no portāliem, šāviņiem un triecienviļņiem.':'Pieveic visas grupas un izvairies no šāviņiem!';
   hud();
 }
 function updateWaves(dt){
@@ -449,22 +419,63 @@ function updateWaves(dt){
     addSquad(roles.slice(0,2),p,angle,340,combatTime,1.2,roles[0]==='tank'?'tank':null);
     addSquad(roles.slice(2),p,angle+1.9,360,combatTime+.5,1.2);
   }else addSquad(roles,p,angle,345,combatTime,1.2,roles.includes('tank')?'tank':null);
-  waveNotice=2.2;waveTimer=7.6;remaining();
+  waveNotice=1.6;waveTimer=5.8;remaining();
 }
 function hurt(damage){
   if(inv>0||hp<=0)return false;hp=Math.max(0,hp-damage);inv=hard?1.35:1.5;fx('hurt');return true;
 }
+function portalDestination(e){
+  const spots=[[130,145],[400,145],[670,145],[140,345],[400,345],[660,345],[165,245],[635,245]];
+  const options=spots.map(([x,y])=>({x,y})).filter(a=>Math.hypot(a.x-p.x,a.y-p.y)>155&&Math.hypot(a.x-e.x,a.y-e.y)>140);
+  return options[Math.floor(Math.random()*options.length)]||{x:p.x<400?650:150,y:240};
+}
+function ring(x,y,r,color,t){
+  g.save();g.strokeStyle=color;g.lineWidth=5;g.shadowColor=color;g.shadowBlur=17;
+  g.beginPath();g.ellipse(x,y,r,Math.max(13,r*.62),0,t*3,t*3+Math.PI*1.72);g.stroke();
+  g.lineWidth=2;g.beginPath();g.ellipse(x,y,r-7,Math.max(8,r*.53),0,-t*3,-t*3+Math.PI*1.45);g.stroke();g.restore();
+}
+function updateBoss(e,dt){
+  if(e.hp<=e.max*.5&&!e.enraged){
+    e.enraged=true;e.portalCooldown=Math.min(e.portalCooldown,.8);e.speed*=1.33;e.damage+=1;
+    q('#msg').textContent='Stiprinieks kļuva spēcīgāks! Uzmanies no portāliem!';tone(440,160,.45,'sawtooth',.06);
+  }
+  if(e.portal){
+    e.portal.time-=dt;
+    if(e.portal.time<=0){
+      e.x=e.portal.x;e.y=e.portal.y;e.portal=null;e.portalCooldown=e.enraged?2.2:4.6;
+      e.aimTime=0;e.shootTimer=.45;tone(250,780,.23,'sine',.065);
+    }
+    return true;
+  }
+  if(e.pulse){
+    e.pulse.time-=dt;
+    if(e.pulse.time<=0){
+      if(Math.hypot(p.x-e.x,p.y-e.y)<e.pulse.r+20)hurt(e.enraged?2:1);
+      e.pulse=null;e.pulseCooldown=e.enraged?3.9:6.2;tone(160,55,.28,'triangle',.11);
+    }
+    return true;
+  }
+  e.portalCooldown-=dt;e.pulseCooldown-=dt;
+  if(e.portalCooldown<=0){
+    const target=portalDestination(e);e.portal={...target,time:e.enraged?.65:.95};e.aimTime=0;tone(290,650,.25,'sine',.055);return true;
+  }
+  if(e.pulseCooldown<=0&&Math.hypot(p.x-e.x,p.y-e.y)<210){
+    e.pulse={time:e.enraged?.85:1.05,r:e.enraged?155:118};e.aimTime=0;return true;
+  }
+  return false;
+}
 function fireHostile(e){
-  const boss=e.boss,angles=boss?(hard?[-.32,-.16,0,.16,.32]:[-.24,0,.24]):hard&&L>=9?[-.105,.105]:[0];
-  const speed=boss?(hard?240:190):(hard?230:181);
+  const boss=e.boss,angles=boss?(e.enraged?[-.48,-.24,0,.24,.48]:hard?[-.36,-.18,0,.18,.36]:[-.24,0,.24]):hard&&L>=9?[-.105,.105]:[0];
+  const speed=boss?(e.enraged?(hard?290:245):(hard?240:190)):(hard?230:181);
   for(const off of angles){
     const a=e.aimAngle+off;
-    hostileShots.push({x:e.x+Math.cos(a)*(e.r+6),y:e.y+Math.sin(a)*(e.r+6),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,t:2.55,r:boss?10:8,damage:hard&&boss?2:1});
+    hostileShots.push({x:e.x+Math.cos(a)*(e.r+6),y:e.y+Math.sin(a)*(e.r+6),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,t:2.55,r:boss?10:8,damage:boss&&(hard||e.enraged)?2:1});
   }
 }
 function moveEnemy(e,dt,now){
   if(e.hp<=0)return;
   if(e.grace>0){e.grace=Math.max(0,e.grace-dt);return}
+  if(e.boss&&updateBoss(e,dt))return;
   let vx=p.x-e.x,vy=p.y-e.y,d=Math.hypot(vx,vy)||1,ux=vx/d,uy=vy/d;
   if(e.awake||alertedGroups.has(e.squad)||combatTime>=e.wakeAfter||d<350){
     e.awake=true;alertedGroups.add(e.squad);
@@ -484,10 +495,10 @@ function moveEnemy(e,dt,now){
   if(e.awake&&(e.role==='shooter'||e.boss)){
     if(e.aimTime>0){
       e.aimTime-=dt;pace*=e.boss ? .45 : .15;
-      if(e.aimTime<=0){e.aimTime=0;fireHostile(e);e.shootTimer=e.boss?(hard?2.5:3.1):(hard?1.65:2.35)+(e.phase%3)*.14}
+      if(e.aimTime<=0){e.aimTime=0;fireHostile(e);e.shootTimer=e.boss?(e.enraged?1.55:hard?2.5:3.1):(hard?1.65:2.35)+(e.phase%3)*.14}
     }else{
       e.shootTimer-=dt;
-      if(e.shootTimer<=0&&d<430){e.aimAngle=Math.atan2(vy,vx);e.aimTime=e.boss?.9:(hard?.54:.73)}
+      if(e.shootTimer<=0&&d<430){e.aimAngle=Math.atan2(vy,vx);e.aimTime=e.boss?(e.enraged?.65:.9):(hard?.54:.73)}
     }
   }
   // Keep the pack spread instead of overlapping as one target.
@@ -498,7 +509,7 @@ function moveEnemy(e,dt,now){
   }
   const n=Math.hypot(mx,my);
   if(n>0){e.x+=mx/Math.max(1,n)*pace*dt;e.y+=my/Math.max(1,n)*pace*dt}
-  e.x=clamp(e.x,18,W-18);e.y=clamp(e.y,65,H-25);
+  e.x=clamp(e.x,e.boss?95:30,W-(e.boss?95:30));e.y=clamp(e.y,e.boss?145:90,H-(e.boss?55:30));
   if(Math.hypot(e.x-p.x,e.y-p.y)<e.r+25)hurt(e.damage);
 }
 function drawCombatEnemy(e,t){
@@ -507,7 +518,16 @@ function drawCombatEnemy(e,t){
     g.save();g.strokeStyle='#ffe178';g.lineWidth=3;g.setLineDash([6,6]);g.beginPath();g.ellipse(e.x,e.y+13,42,26,0,0,Math.PI*2);g.stroke();g.restore();
     return;
   }
+  if(e.boss&&e.portal){
+    ring(e.x,e.y,66,'#bb78ff',t);ring(e.portal.x,e.portal.y,66,'#d7a5ff',t);
+    g.save();g.globalAlpha=.55+.35*Math.sin(t*12);enemy(e,t);g.restore();
+    text('PORTĀLS!',e.portal.x,e.portal.y+49,19,'#f2d6ff');return;
+  }
   enemy(e,t);
+  if(e.boss&&e.pulse){
+    g.save();g.strokeStyle='#ffb15e';g.lineWidth=4;g.setLineDash([12,7]);g.beginPath();g.arc(e.x,e.y,e.pulse.r,0,Math.PI*2);g.stroke();g.restore();
+    text('TRIECIENVILNIS!',e.x,e.y+68,18,'#ffdfab');
+  }
   if(e.role==='shooter'){
     const a=e.aimTime>0?e.aimAngle:Math.atan2(p.y-e.y,p.x-e.x);
     g.save();g.translate(e.x+Math.cos(a)*15,e.y-5+Math.sin(a)*15);g.rotate(a);
@@ -543,10 +563,11 @@ for(const s of hostileShots)if(visible(s)){g.save();g.shadowBlur=13;g.shadowColo
 g.restore();
 rect(8,8,Math.min(462,Math.max(220,worlds[L][0].length*12+20)),32,'#101b2be6');
 g.save();g.fillStyle='#fff';g.font='bold 20px system-ui';g.textAlign='left';g.fillText(worlds[L][0],16,30);g.restore();
-if(state==='play'){minimap();objectiveGuide();if(waveNotice>0&&notice<=0){rect(166,49,302,40,'#522b26e8');text('PAPILDSPĒKI!',317,76,23,'#ffe2a0')}}
-if(notice>0&&state==='play'){rect(65,35,510,52,'#182a38ed');text('Tu atradi Pītiju! ⚡',320,69,27,'#ffe56c')}if(state==='final'){rect(0,0,640,365,'#081321ee');g.save();g.translate(320,95);g.strokeStyle='#e7b54a';g.lineWidth=7;g.beginPath();g.ellipse(-31,-15,17,21,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(31,-15,17,21,0,0,Math.PI*2);g.stroke();armor([[-32,-40],[32,-40],[25,0],[12,17],[-12,17],[-25,0]],'#fff0a0','#b97c26');rect(-6,15,12,24,'#e3b34f');rect(-30,39,60,10,'#e3b34f');g.restore();text('APSVEICAM!',320,200,40,'#ffdb78');text('Tu esi uzvarējis!',320,238,28);text('Robokvīns un Pītijs izglāba 20 pasaules!',320,276,22);text('20/20 līmeņi · Zvaigznes: '+score,320,315,20,'#ffdb78')}if(state==='win'||state==='lose'){rect(65,145,510,74,'#102536e8');text(state==='win'?'LĪMENIS PABEIGTS!':'SPĒLE BEIGUSIES',320,192,29,'#ffe58a')}g.restore();for(let b of [...controls.filter(b=>b.k!=='pet'||found),...(state!=='play'?[next]:[])]){g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,10);g.fillStyle=active(b.k)?'#149eb7':b.k==='fire'?'#995021':b.k==='pet'?'#e7b525':b.k==='next'?'#246b49':'#34516b';g.fill();g.strokeStyle='#91a5b8';g.lineWidth=2;g.stroke();let x=b.x+b.w/2,y=b.y+b.h/2;if(b.k==='pet'){text('⚡ PĪTIJS',x,y+2,25,'#2c2412');text(pcool>0?'Uzlādējas...':'ZIBENS SPĒKS',x,y+25,14,'#49370e')}else if(b.k==='fire'||b.k==='next')text(b.k==='fire'?'⚡ SUPERSPĒKS':state==='win'?'NĀKAMAIS LĪMENIS →':'SPĒLĒT VĒLREIZ',x,y+7,b.k==='fire'?(landscape?20:22):(landscape?17:19));else{g.save();g.translate(x,y);g.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[b.k]);poly([[0,-24],[24,20],[-24,20]],'#fff');g.restore()}}}
+if(state==='play'){if(waveNotice>0&&notice<=0){rect(166,49,302,40,'#522b26e8');text('PAPILDSPĒKI!',317,76,23,'#ffe2a0')}}
+if(notice>0&&state==='play'){rect(65,35,510,52,'#182a38ed');text('Tu atradi Pītiju! ⚡',320,69,27,'#ffe56c')}if(state==='final'){rect(0,0,640,365,'#081321ee');g.save();g.translate(320,95);g.strokeStyle='#e7b54a';g.lineWidth=7;g.beginPath();g.ellipse(-31,-15,17,21,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(31,-15,17,21,0,0,Math.PI*2);g.stroke();armor([[-32,-40],[32,-40],[25,0],[12,17],[-12,17],[-25,0]],'#fff0a0','#b97c26');rect(-6,15,12,24,'#e3b34f');rect(-30,39,60,10,'#e3b34f');g.restore();text('APSVEICAM!',320,200,40,'#ffdb78');text('Tu esi uzvarējis!',320,238,28);text('Robokvīns un Pītijs izglāba 20 pasaules!',320,276,22);text('20/20 · Laiks: '+formatTime(elapsed())+' · ⭐ '+score,320,309,20,'#ffdb78');text(newRecord?'JAUNS REKORDS!':'Rekords: '+(best(hard)?formatTime(best(hard)):'—'),320,337,19,'#a9f7cc')}if(state==='win'||state==='lose'){rect(65,145,510,74,'#102536e8');text(state==='win'?'LĪMENIS PABEIGTS!':'SPĒLE BEIGUSIES',320,192,29,'#ffe58a')}g.restore();for(let b of [...controls.filter(b=>b.k!=='pet'||found),...(state!=='play'?[next]:[])]){g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,10);g.fillStyle=active(b.k)?'#149eb7':b.k==='fire'?'#995021':b.k==='pet'?'#e7b525':b.k==='next'?'#246b49':'#34516b';g.fill();g.strokeStyle='#91a5b8';g.lineWidth=2;g.stroke();let x=b.x+b.w/2,y=b.y+b.h/2;if(b.k==='pet'){text('⚡ PĪTIJS',x,y+2,25,'#2c2412');text(pcool>0?'Uzlādējas...':'ZIBENS SPĒKS',x,y+25,14,'#49370e')}else if(b.k==='fire'||b.k==='next')text(b.k==='fire'?'⚡ SUPERSPĒKS':state==='win'?'NĀKAMAIS LĪMENIS →':'SPĒLĒT VĒLREIZ',x,y+7,b.k==='fire'?(landscape?20:22):(landscape?17:19));else{g.save();g.translate(x,y);g.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[b.k]);poly([[0,-24],[24,20],[-24,20]],'#fff');g.restore()}}}
 function frame(now){
   const dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;
+  if(state==='play'||state==='win')updateClock();
   if(state==='play'){
     const dx=+active('right')-+active('left'),dy=+active('down')-+active('up'),len=Math.hypot(dx,dy)||1;
     if(dx||dy){facingX=dx/len;facingY=dy/len}
@@ -589,9 +610,9 @@ function frame(now){
     const signature=[L,hp,score,enemiesLeft(),cs.length,hard].join('/');
     if(signature!==frame.hudSignature){frame.hudSignature=signature;hud()}
     if(L===1&&enemiesLeft()===0&&!found)q('#msg').textContent='Monstri pieveikti! Tagad atrodi Pītiju mežā!';
-    if(hp<=0){state='lose';reset();fx('lose');q('#msg').textContent='Mēģini vēlreiz!'}
+    if(hp<=0){finishClock(false);state='lose';reset();fx('lose');q('#msg').textContent='Mēģini vēlreiz!'}
     else if(L===0?cs.length===0:enemiesLeft()===0&&(L!==1||found)){
-      hostileShots=[];state=L===19?'final':'win';reset();fx(state);q('#msg').textContent=L===19?'Apsveicam ar uzvaru!':'Līmenis pabeigts! Nākamā pasaule: '+worlds[L+1][0];
+      hostileShots=[];state=L===19?'final':'win';if(state==='final')finishClock(true);reset();fx(state);q('#msg').textContent=L===19?'Apsveicam ar uzvaru!':'Līmenis pabeigts! Nākamā pasaule: '+worlds[L+1][0];
     }
   }
   if(state!=='menu')draw(now/1000);requestAnimationFrame(frame)
