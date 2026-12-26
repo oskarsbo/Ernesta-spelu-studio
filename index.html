@@ -1,4 +1,4 @@
-<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b2b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Robokvīns 6.1</title><style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}body{margin:0;background:#101b2b;color:white;font:14px system-ui}main{max-width:640px;margin:auto;padding:8px; padding-bottom:max(8px,env(safe-area-inset-bottom))}canvas{display:block;width:100%;height:auto;touch-action:none}header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}button{background:#34516b;color:white;border:1px solid #91a5b8;border-radius:9px;padding:10px;font:bold 14px system-ui;touch-action:manipulation}#menu{text-align:center;padding:30px 0}#msg{text-align:center} [hidden]{display:none!important}main:fullscreen{background:#101b2b;overflow:auto}main.expanded{position:fixed;inset:0;overflow:auto;background:#101b2b;max-width:none} 
+<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b2b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Robokvīns 6.2</title><style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}body{margin:0;background:#101b2b;color:white;font:14px system-ui}main{max-width:640px;margin:auto;padding:8px; padding-bottom:max(8px,env(safe-area-inset-bottom))}canvas{display:block;width:100%;height:auto;touch-action:none}header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}button{background:#34516b;color:white;border:1px solid #91a5b8;border-radius:9px;padding:10px;font:bold 14px system-ui;touch-action:manipulation}#menu{text-align:center;padding:30px 0}#msg{text-align:center} [hidden]{display:none!important}main:fullscreen{background:#101b2b;overflow:auto}main.expanded{position:fixed;inset:0;overflow:auto;background:#101b2b;max-width:none} 
 /* Same portrait controls; landscape fits the entire stage into the visible viewport. */
 .stage{width:100%;min-width:0}
 @media (orientation:landscape){
@@ -66,7 +66,7 @@
   .skin{min-height:68px}
 }
 #play>header:first-child{flex-wrap:wrap;font-size:clamp(11px,3.3vw,14px);font-variant-numeric:tabular-nums}#clock{color:#ffe394;font-weight:bold;white-space:nowrap}#records{font-size:13px;margin:6px 0}
-</style></head><body><main><header><b>ROBOKVĪNS 6.1</b><div><button id="sound">🔊</button> <button id="full">⛶</button></div></header><section id="menu"><div class="menu-inner"><h1>Robokvīns un Pītijs</h1><p class="intro">10 kaujas laukumi! Pieveic Stiprinieku un pārspēj savu rekordu!</p>
+</style></head><body><main><header><b>ROBOKVĪNS 6.2</b><div><button id="sound">🔊</button> <button id="full">⛶</button></div></header><section id="menu"><div class="menu-inner"><h1>Robokvīns un Pītijs</h1><p class="intro">10 kaujas laukumi! Pieveic Stiprinieku un pārspēj savu rekordu!</p>
 <div class="setup">
   <div class="preview"><canvas id="robotPreview" width="320" height="256" role="img" aria-label="Robokvīns izvēlētajā krāsā"></canvas><p id="skinName">Zelta Robokvīns</p></div>
   <div class="choices">
@@ -273,12 +273,14 @@ const ROLES={
   scout:{speed:157,hp:.60,v:1,r:15,contact:1},
   hunter:{speed:107,hp:1,v:0,r:23,contact:1},
   tank:{speed:58,hp:1.55,bonus:2,v:2,r:32,contact:2},
-  shooter:{speed:83,hp:.82,bonus:1,v:0,r:23,contact:1},
+  patrol:{speed:83,hp:.82,bonus:1,v:0,r:23,contact:1},
   flank:{speed:129,hp:.85,v:1,r:18,contact:1},
   guard:{speed:85,hp:1.15,v:0,r:24,contact:1}
 };
-const portraitControls=[{k:'up',x:102,y:373,w:88,h:88},{k:'left',x:6,y:469,w:88,h:88},{k:'right',x:198,y:469,w:88,h:88},{k:'down',x:102,y:565,w:88,h:88},{k:'fire',x:355,y:373,w:278,h:88},{k:'pet',x:355,y:475,w:278,h:88}],portraitNext={k:'next',x:355,y:579,w:278,h:74};
+const portraitControls=[{k:'upleft',x:6,y:373,w:88,h:88},{k:'upright',x:198,y:373,w:88,h:88},{k:'downleft',x:6,y:565,w:88,h:88},{k:'downright',x:198,y:565,w:88,h:88},{k:'up',x:102,y:373,w:88,h:88},{k:'left',x:6,y:469,w:88,h:88},{k:'right',x:198,y:469,w:88,h:88},{k:'down',x:102,y:565,w:88,h:88},{k:'fire',x:355,y:373,w:278,h:88},{k:'pet',x:355,y:475,w:278,h:88}],portraitNext={k:'next',x:355,y:579,w:278,h:74};
 const landscapeControls=[
+  {k:'upleft',x:8,y:88,w:72,h:72},{k:'upright',x:160,y:88,w:72,h:72},
+  {k:'downleft',x:8,y:240,w:72,h:72},{k:'downright',x:160,y:240,w:72,h:72},
   {k:'up',x:84,y:88,w:72,h:72},{k:'left',x:8,y:164,w:72,h:72},
   {k:'right',x:160,y:164,w:72,h:72},{k:'down',x:84,y:240,w:72,h:72},
   {k:'fire',x:888,y:66,w:224,h:80},{k:'pet',x:888,y:162,w:224,h:80}
@@ -341,7 +343,7 @@ function updateClock(){const ms=elapsed(),sec=Math.floor(ms/1000);if(sec!==lastC
 function finishClock(won){runEnd=performance.now();updateClock();if(won){const ms=elapsed(),prev=best(hard);newRecord=!prev||ms<prev;if(newRecord){try{localStorage.setItem(recordKey(hard),String(ms))}catch{}}showRecords()}}
 showRecords();
 function start(h){runStart=performance.now();runEnd=0;lastClock=-1;newRecord=false;updateClock();unlock();hard=h;found=false;L=0;hp=h?10:20;score=0;total=cancels=0;q('#menu').hidden=true;q('#play').hidden=false;load();layout()}
-// Each encounter has squads with shared aggro, plus solitary guards/shooters.
+// Each encounter has squads with shared aggro, plus solitary melee guards and patrols.
 function pointNear(origin,angle,radius){
   for(let i=0;i<16;i++){
     const a=angle+i*Math.PI/8,x=origin.x+Math.cos(a)*radius,y=origin.y+Math.sin(a)*radius;
@@ -386,24 +388,24 @@ function load(){
     if(L===LAST){
       const boss=createEnemy('boss',400,155,groupSerial++,0,0,false);es.push(boss);
       addSquad(['hunter','tank'],p,-2.62,315,0,0,'tank');
-      addSquad(['shooter',...(hard?['flank']:[])],p,-.35,345,1.3,0,'shooter');
-      pendingWaves.push(hard?['scout','shooter','guard']:['scout','shooter']);
+      addSquad(['patrol',...(hard?['flank']:[])],p,-.35,345,1.3,0,'patrol');
+      pendingWaves.push(hard?['scout','patrol','guard']:['scout','patrol']);
       waveTimer=6;
     }else{
       const pack=L%3===0?['scout','flank','hunter']:L%3===1?['scout','hunter']:['tank','scout'];
       if(L>=6)pack.push(L%2?'flank':'hunter');
       if(hard)pack.push('scout');
       addSquad(pack,p,startAngle,315,0,0,pack.includes('tank')?'tank':null);
-      addSquad(['shooter'],p,startAngle+1.85,325,1.1,0,'shooter');
+      addSquad(['patrol'],p,startAngle+1.85,325,1.1,0,'patrol');
       if(L>=4)addSquad([L%2?'guard':'tank'],p,startAngle-1.6,370,2.4,0,L%2===0?'tank':null);
       // Finite reinforcements arrive from a new direction before combat goes quiet.
-      pendingWaves.push(hard?['scout','flank','shooter']:L%2?['scout','shooter']:['hunter','flank']);
+      pendingWaves.push(hard?['scout','flank','patrol']:L%2?['scout','patrol']:['hunter','flank']);
       if(L>=9)pendingWaves.push(hard?['tank','scout','guard']:['tank','scout']);
       waveTimer=L===1?5.4:4.8+(L%3)*.60;
     }
   }
   buildTerrain();updateCamera();
-  q('#msg').textContent=L===0?'Izpēti pili un savāc 3 zvaigznes!':L===1?'Atrodi Pītiju! Uzmanies no oranžajiem šāviņiem.':L===LAST?'Stiprinieks! Izvairies no portāliem, šāviņiem un triecienviļņiem.':'Pieveic visas grupas un izvairies no šāviņiem!';
+  q('#msg').textContent=L===0?'Izpēti pili un savāc 3 zvaigznes!':L===1?'Atrodi Pītiju un pieveic monstrus!':L===LAST?'Stiprinieks! Izvairies no portāliem, šāviņiem un triecienviļņiem.':'Pieveic visas monstru grupas!';
   hud();
 }
 function updateWaves(dt){
@@ -465,11 +467,13 @@ function updateBoss(e,dt){
   return false;
 }
 function fireHostile(e){
-  const boss=e.boss,angles=boss?(e.enraged?[-.48,-.24,0,.24,.48]:hard?[-.36,-.18,0,.18,.36]:[-.24,0,.24]):hard&&themes[L]>=9?[-.105,.105]:[0];
-  const speed=boss?(e.enraged?(hard?290:245):(hard?240:190)):(hard?230:181);
+  // Only Stiprinieks can fire hostile projectiles.
+  if(!e.boss)return;
+  const angles=e.enraged?[-.48,-.24,0,.24,.48]:hard?[-.36,-.18,0,.18,.36]:[-.24,0,.24];
+  const speed=e.enraged?(hard?290:245):(hard?240:190);
   for(const off of angles){
     const a=e.aimAngle+off;
-    hostileShots.push({x:e.x+Math.cos(a)*(e.r+6),y:e.y+Math.sin(a)*(e.r+6),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,t:2.55,r:boss?10:8,damage:boss&&(hard||e.enraged)?2:1});
+    hostileShots.push({x:e.x+Math.cos(a)*(e.r+6),y:e.y+Math.sin(a)*(e.r+6),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,t:2.55,r:10,damage:(hard||e.enraged)?2:1});
   }
 }
 function moveEnemy(e,dt,now){
@@ -482,23 +486,22 @@ function moveEnemy(e,dt,now){
   }
   let mx=0,my=0,pace=e.speed;
   if(!e.awake){
-    if(e.role!=='guard'&&e.role!=='shooter'){mx=e.homeX+Math.cos(now*.0005+e.phase)*32-e.x;my=e.homeY+Math.sin(now*.0005+e.phase)*20-e.y;pace*=.3}
-  }else if(e.role==='shooter'){
-    // Keep a useful firing distance instead of chasing into melee.
-    const desired=hard?285:255;
-    const radial=d>desired+35?1:d<desired-50?-.8:0,side=Math.sin(now*.0018+e.phase)*.34;
-    mx=ux*radial-uy*side;my=uy*radial+ux*side;
+    if(e.role!=='guard'&&e.role!=='patrol'){mx=e.homeX+Math.cos(now*.0005+e.phase)*32-e.x;my=e.homeY+Math.sin(now*.0005+e.phase)*20-e.y;pace*=.3}
+  }else if(e.role==='patrol'){
+    // A former shooter now approaches in a gentle arc and attacks only on contact.
+    const side=d>80?Math.sin(now*.0018+e.phase)*.34:0;
+    mx=ux-uy*side;my=uy+ux*side;pace*=.65;
   }else if(e.role==='flank'||e.role==='scout'){
     const side=e.role==='flank'?Math.sin(e.phase)*.8:Math.sin(now*.004+e.phase)*.35;
     mx=ux-uy*side;my=uy+ux*side;
   }else{mx=ux;my=uy}
-  if(e.awake&&(e.role==='shooter'||e.boss)){
+  if(e.awake&&e.boss){
     if(e.aimTime>0){
-      e.aimTime-=dt;pace*=e.boss ? .45 : .15;
-      if(e.aimTime<=0){e.aimTime=0;fireHostile(e);e.shootTimer=e.boss?(e.enraged?1.55:hard?2.5:3.1):(hard?1.65:2.35)+(e.phase%3)*.14}
+      e.aimTime-=dt;pace*=.45;
+      if(e.aimTime<=0){e.aimTime=0;fireHostile(e);e.shootTimer=e.enraged?1.55:hard?2.5:3.1}
     }else{
       e.shootTimer-=dt;
-      if(e.shootTimer<=0&&d<430){e.aimAngle=Math.atan2(vy,vx);e.aimTime=e.boss?(e.enraged?.65:.9):(hard?.54:.73)}
+      if(e.shootTimer<=0&&d<430){e.aimAngle=Math.atan2(vy,vx);e.aimTime=e.enraged?.65:.9}
     }
   }
   // Keep the pack spread instead of overlapping as one target.
@@ -528,16 +531,15 @@ function drawCombatEnemy(e,t){
     g.save();g.strokeStyle='#ffb15e';g.lineWidth=4;g.setLineDash([12,7]);g.beginPath();g.arc(e.x,e.y,e.pulse.r,0,Math.PI*2);g.stroke();g.restore();
     text('TRIECIENVILNIS!',e.x,e.y+68,18,'#ffdfab');
   }
-  if(e.role==='shooter'){
-    const a=e.aimTime>0?e.aimAngle:Math.atan2(p.y-e.y,p.x-e.x);
-    g.save();g.translate(e.x+Math.cos(a)*15,e.y-5+Math.sin(a)*15);g.rotate(a);
-    limb(-7,0,20,0,13,'#273645');limb(3,0,24,0,7,'#e1a36a');orb(25,0,6,6,'#ffe4a8','#ed792b');g.restore();
+  if(e.role==='patrol'){
+    // No gun or ranged-attack decoration: a small armored shoulder identifies the patrol.
+    orb(e.x+22,e.y+5,9,13,'#c9d8e4','#52738e');
   }else if(e.role==='tank'&&!e.boss){
     orb(e.x-24,e.y+3,9,15,'#cbd6da','#506476');orb(e.x+24,e.y+3,9,15,'#cbd6da','#506476')
   }else if(e.role==='scout'||e.role==='flank'){
     g.save();g.globalAlpha=.7;oval(e.x,e.y+27,15,3,e.role==='scout'?'#8ff6d8':'#e5a7ff');g.restore()
   }
-  if(e.aimTime>0){
+  if(e.boss&&e.aimTime>0){
     const a=e.aimAngle;
     g.save();g.strokeStyle='#ffae57';g.lineWidth=3;g.setLineDash([9,7]);g.beginPath();g.moveTo(e.x+Math.cos(a)*e.r,e.y+Math.sin(a)*e.r);g.lineTo(e.x+Math.cos(a)*150,e.y+Math.sin(a)*150);g.stroke();g.restore();
     oval(e.x,e.y-10,6+Math.sin(t*17)*2,6,'#ffe09b')
@@ -564,18 +566,20 @@ g.restore();
 rect(8,8,Math.min(462,Math.max(220,worlds[L][0].length*12+20)),32,'#101b2be6');
 g.save();g.fillStyle='#fff';g.font='bold 20px system-ui';g.textAlign='left';g.fillText(worlds[L][0],16,30);g.restore();
 if(state==='play'){if(waveNotice>0&&notice<=0){rect(166,49,302,40,'#522b26e8');text('PAPILDSPĒKI!',317,76,23,'#ffe2a0')}}
-if(notice>0&&state==='play'){rect(65,35,510,52,'#182a38ed');text('Tu atradi Pītiju! ⚡',320,69,27,'#ffe56c')}if(state==='final'){rect(0,0,640,365,'#081321ee');g.save();g.translate(320,95);g.strokeStyle='#e7b54a';g.lineWidth=7;g.beginPath();g.ellipse(-31,-15,17,21,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(31,-15,17,21,0,0,Math.PI*2);g.stroke();armor([[-32,-40],[32,-40],[25,0],[12,17],[-12,17],[-25,0]],'#fff0a0','#b97c26');rect(-6,15,12,24,'#e3b34f');rect(-30,39,60,10,'#e3b34f');g.restore();text('APSVEICAM!',320,200,40,'#ffdb78');text('Tu esi uzvarējis!',320,238,28);text('Robokvīns un Pītijs izglāba 10 pasaules!',320,276,22);text('10/10 · Laiks: '+formatTime(elapsed())+' · ⭐ '+score,320,309,20,'#ffdb78');text(newRecord?'JAUNS REKORDS!':'Rekords: '+(best(hard)?formatTime(best(hard)):'—'),320,337,19,'#a9f7cc')}if(state==='win'||state==='lose'){rect(65,145,510,74,'#102536e8');text(state==='win'?'LĪMENIS PABEIGTS!':'SPĒLE BEIGUSIES',320,192,29,'#ffe58a')}g.restore();for(let b of [...controls.filter(b=>b.k!=='pet'||found),...(state!=='play'?[next]:[])]){g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,10);g.fillStyle=active(b.k)?'#149eb7':b.k==='fire'?'#995021':b.k==='pet'?'#e7b525':b.k==='next'?'#246b49':'#34516b';g.fill();g.strokeStyle='#91a5b8';g.lineWidth=2;g.stroke();let x=b.x+b.w/2,y=b.y+b.h/2;if(b.k==='pet'){text('⚡ PĪTIJS',x,y+2,25,'#2c2412');text(pcool>0?'Uzlādējas...':'ZIBENS SPĒKS',x,y+25,14,'#49370e')}else if(b.k==='fire'||b.k==='next')text(b.k==='fire'?'⚡ SUPERSPĒKS':state==='win'?'NĀKAMAIS LĪMENIS →':'SPĒLĒT VĒLREIZ',x,y+7,b.k==='fire'?(landscape?20:22):(landscape?17:19));else{g.save();g.translate(x,y);g.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[b.k]);poly([[0,-24],[24,20],[-24,20]],'#fff');g.restore()}}}
+if(notice>0&&state==='play'){rect(65,35,510,52,'#182a38ed');text('Tu atradi Pītiju! ⚡',320,69,27,'#ffe56c')}if(state==='final'){rect(0,0,640,365,'#081321ee');g.save();g.translate(320,95);g.strokeStyle='#e7b54a';g.lineWidth=7;g.beginPath();g.ellipse(-31,-15,17,21,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(31,-15,17,21,0,0,Math.PI*2);g.stroke();armor([[-32,-40],[32,-40],[25,0],[12,17],[-12,17],[-25,0]],'#fff0a0','#b97c26');rect(-6,15,12,24,'#e3b34f');rect(-30,39,60,10,'#e3b34f');g.restore();text('APSVEICAM!',320,200,40,'#ffdb78');text('Tu esi uzvarējis!',320,238,28);text('Robokvīns un Pītijs izglāba 10 pasaules!',320,276,22);text('10/10 · Laiks: '+formatTime(elapsed())+' · ⭐ '+score,320,309,20,'#ffdb78');text(newRecord?'JAUNS REKORDS!':'Rekords: '+(best(hard)?formatTime(best(hard)):'—'),320,337,19,'#a9f7cc')}if(state==='win'||state==='lose'){rect(65,145,510,74,'#102536e8');text(state==='win'?'LĪMENIS PABEIGTS!':'SPĒLE BEIGUSIES',320,192,29,'#ffe58a')}g.restore();for(let b of [...controls.filter(b=>b.k!=='pet'||found),...(state!=='play'?[next]:[])]){g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,10);g.fillStyle=active(b.k)?'#149eb7':b.k==='fire'?'#995021':b.k==='pet'?'#e7b525':b.k==='next'?'#246b49':'#34516b';g.fill();g.strokeStyle='#91a5b8';g.lineWidth=2;g.stroke();let x=b.x+b.w/2,y=b.y+b.h/2;if(b.k==='pet'){text('⚡ PĪTIJS',x,y+2,25,'#2c2412');text(pcool>0?'Uzlādējas...':'ZIBENS SPĒKS',x,y+25,14,'#49370e')}else if(b.k==='fire'||b.k==='next')text(b.k==='fire'?'⚡ SUPERSPĒKS':state==='win'?'NĀKAMAIS LĪMENIS →':'SPĒLĒT VĒLREIZ',x,y+7,b.k==='fire'?(landscape?20:22):(landscape?17:19));else{g.save();g.translate(x,y);g.rotate(({up:0,upright:Math.PI/4,right:Math.PI/2,downright:3*Math.PI/4,down:Math.PI,downleft:-3*Math.PI/4,left:-Math.PI/2,upleft:-Math.PI/4})[b.k]);poly([[0,-24],[24,20],[-24,20]],'#fff');g.restore()}}}
 function frame(now){
   const dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;
   if(state==='play'||state==='win')updateClock();
   if(state==='play'){
-    const dx=+active('right')-+active('left'),dy=+active('down')-+active('up'),len=Math.hypot(dx,dy)||1;
+    const right=active('right')||active('upright')||active('downright'),left=active('left')||active('upleft')||active('downleft');
+    const down=active('down')||active('downleft')||active('downright'),up=active('up')||active('upleft')||active('upright');
+    const dx=+right-+left,dy=+down-+up,len=Math.hypot(dx,dy)||1;
     if(dx||dy){facingX=dx/len;facingY=dy/len}
     p.x=(p.x+dx/len*237.5*dt+W)%W;p.y=clamp(p.y+dy/len*239.5*dt,60,H-38);
     cool-=dt;inv-=dt;pcool-=dt;notice-=dt;waveNotice-=dt;combatTime+=dt;
     bolts=bolts.filter(b=>(b.t-=dt)>0);
     if(L===1&&!found&&Math.hypot(p.x-pet.x,p.y-pet.y)<48){
-      found=true;notice=3;fx('friend');q('#msg').textContent='Pītijs ir tavs draugs! Izvairies no oranžajiem šāviņiem.';
+      found=true;notice=3;fx('friend');q('#msg').textContent='Pītijs ir tavs draugs! Izmēģini zibens pogu!';
     }
     const targetable=es.filter(e=>e.grace<=0);
     if(found){
